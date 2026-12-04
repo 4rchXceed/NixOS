@@ -43,10 +43,10 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
-    gputaskmgr = {
-      url = "github:shanselman/gputaskman";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # gputaskmgr = {
+    #   url = "github:shanselman/gputaskman";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
   outputs =
     inputs@{
@@ -62,7 +62,7 @@
       nix-gaming,
       csakura,
       nix-photogimp3,
-      gputaskmgr,
+      # gputaskmgr,
       ...
     }:
     let
@@ -124,7 +124,7 @@
                 nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-lazer-bin
                 nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
                 inputs.nix-photogimp3.packages.${pkgs.system}.default
-                gputaskmgr.packages.${pkgs.stdenv.hostPlatform.system}.gputaskman
+                # gputaskmgr.packages.${pkgs.stdenv.hostPlatform.system}.gputaskman
               ];
             }
           )

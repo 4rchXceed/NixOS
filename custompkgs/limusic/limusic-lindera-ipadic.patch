@@ -1,16 +1,19 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index 013c0d4e..22a5da8b 100644
+index ad39ab03..fb29a4fe 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -50,3 +50,6 @@ opt-level = 3
+@@ -35,6 +35,9 @@ lto = "thin"
+ codegen-units = 1
+ strip = "symbols"
  
- [profile.dev.package.ort]
- opt-level = 3
-+
 +[patch.crates-io]
 +lindera-ipadic = { path = "src-tauri/lindera-ipadic" }
++
+ # karaoke DSP is far too slow unoptimized in dev builds
+ [profile.dev.package.karaoke]
+ opt-level = 3
 diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
-index c77a0797..ed906809 100644
+index 504f459c..a2770bea 100644
 --- a/src-tauri/Cargo.toml
 +++ b/src-tauri/Cargo.toml
 @@ -69,7 +69,8 @@ tauri-plugin-clipboard-manager = "2.3.2"
@@ -24,7 +27,7 @@ index c77a0797..ed906809 100644
  pinyin = { version = "0.11", default-features = false, features = ["with_tone"] }
  any_ascii = "0.3"
 diff --git a/src-tauri/tauri.conf.json b/src-tauri/tauri.conf.json
-index e1a87528..3dd1d1d1 100644
+index 411fc46a..cccbf9d6 100644
 --- a/src-tauri/tauri.conf.json
 +++ b/src-tauri/tauri.conf.json
 @@ -39,7 +39,7 @@
@@ -36,7 +39,7 @@ index e1a87528..3dd1d1d1 100644
      "icon": [
        "icons/icon.png",
        "icons/32x32.png",
-@@ -66,7 +66,7 @@
+@@ -78,7 +78,7 @@
        "endpoints": [
          "https://github.com/SimoHypers/limusic/releases/latest/download/latest.json"
        ],

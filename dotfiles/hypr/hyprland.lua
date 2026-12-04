@@ -58,6 +58,19 @@ hl.monitor({
 	scale = 1
 })
 
+hl.monitor({
+	output = "DP-5",
+	position = "4320x0",
+	scale = 0.8
+})
+
+hl.monitor({
+	output = "DP-6",
+    position = "1920x0",
+	mode = "1920x1080@60.00Hz",
+	scale = 0.8
+})
+
 hl.on("hyprland.start", function ()
 	hl.exec_cmd("systemctl start --user plasma-polkit-agent")
 	hl.exec_cmd("waybar")

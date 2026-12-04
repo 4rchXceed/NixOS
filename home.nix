@@ -83,6 +83,7 @@ in
       kdePackages.filelight
       nix-index
       nodejs
+      icemon
       (pkgs.callPackage ./custompkgs/limusic/package.nix { })
       (pkgs.callPackage ./custompkgs/sonos-linux/package.nix { })
     ]
@@ -177,7 +178,7 @@ in
     };
     settings = {
       init.defaultBranch = "master";
-      core.autocrlf = true;
+      # core.autocrlf = true;
       safe.directory = "/etc/nixos";
     };
   };

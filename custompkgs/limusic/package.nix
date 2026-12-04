@@ -38,8 +38,8 @@ let
      src = pkgs.fetchFromGitHub {
        owner = "SimoHypers";
        repo = "limusic";
-       rev = "21f3403ed1b317f89c2e057a14d4670b888c20e8";
-       sha256 = "sha256-0Uja6fGjiVY2ttsHA0EQI/GLytcxNog39NhsL8ntqYY==";
+       rev = "43c74e926eee951dc749e476d06cfbd02db4d7c9";
+       sha256 = "sha256-qXq6uy+f58i2KENbS0JxHAuU4tq8n24uAx1YxeaFJcY=";
      };
      patches = [./limusic-lindera-ipadic.patch];
    }} $out

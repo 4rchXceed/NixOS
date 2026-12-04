@@ -220,7 +220,14 @@
     python3Packages.pygobject3
     python3Packages.gst-python
     gtk3
-  ];
+  ] ++ (with pkgs.gst_all_1; [
+    gst-libav
+    gst-plugins-bad
+    gst-plugins-base
+    gst-plugins-good
+    gst-plugins-ugly
+    gstreamer
+  ]);
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Run a DHCP server on the downstream interface
