@@ -1,7 +1,7 @@
 local terminal = "kitty"
 local file_manager = "thunar"
 local menu = "rofi -show drun"
-local monitor = "eDP-1"
+local monitor = "DP-3"
 local anim_speed = 3
 
 hl.config({
@@ -54,8 +54,15 @@ hl.config({
 
 hl.monitor({
 	output = monitor,
+	position = "1920x0",
+    scale = 1,
+	mode = "2560x1440@160"
+})
+hl.monitor({
+	output = "HDMI-A-1",
 	position = "0x0",
-	scale = 1
+    scale = 1,
+	mode = "1920x1080@100"
 })
 
 hl.on("hyprland.start", function ()
@@ -144,3 +151,18 @@ hl.animation({
     bezier = "over",
     style = "slide bottom"
 })
+
+hl.window_rule({
+    name = "codium-transparency",
+    match = {
+        class = "codium"
+    },
+    opacity = 0.95
+})
+
+-- Hide the "ableton index.exe" window
+hl.on("window.open", function(w)
+    if w.class == "ableton index.exe" then
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+    end
+end)

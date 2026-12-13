@@ -121,6 +121,7 @@ in
       pyright
       nix-index
       (pkgs.callPackage ./custompkgs/thirdparty/limusic/package.nix { })
+      touchosc
     ]
   );
 
@@ -165,6 +166,8 @@ in
       export WINE_BIN=$(dirname $(readlink $(which wine)))/.wine
 
       export PATH="$PATH:/home/archxceed/bin"
+
+      export ABLETON_LIVE_EXE="$HOME/.wine-ableton/drive_c/ProgramData/Ableton/Live 12 Suite/Program/Ableton Live 12 Suite.exe"
 
       editor() {
         cd "$1"

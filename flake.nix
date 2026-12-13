@@ -1,6 +1,7 @@
 {
   description = "ArchXceed flake";
   inputs = {
+    ableton-linux.url = "github:shibco/ableton-linux";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
@@ -44,6 +45,10 @@
       url = "github:t4t5/omdrop-owl";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gpu-unlock = {
+      url = "github:Sticzu/nixos-gpu-unlock"; # or local path "./nixos-gpu-unlock"
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{
@@ -59,6 +64,7 @@
       lsfg-vk,
       omdrop-owl,
       vpets,
+      gpu-unlock,
       # pake-youtube-music,
       ...
     }:
@@ -78,6 +84,7 @@
         };
 
         modules = [
+          gpu-unlock.nixosModules.default
           ./configuration.nix
           mikuboot.nixosModules.default
           vpets.nixosModules.default

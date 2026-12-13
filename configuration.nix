@@ -281,6 +281,8 @@
     gst_all_1.gst-plugins-bad
     gst_all_1.gst-plugins-ugly
     gst_all_1.gst-libav
+    # Ableton Linux
+   inputs.ableton-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
   environment.variables = {
@@ -298,7 +300,17 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+
+    settings = {
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = true;
+      PermitRootLogin = "no";
+      AllowUsers = [ "archxceed" ];
+    };
+  };
   virtualisation.libvirtd = {
     enable = true;
     firewallBackend = "iptables";
